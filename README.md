@@ -1,6 +1,12 @@
 # DSA Codes
 
-This repository contains data structures and algorithms practice solutions.
+This repository contains my data structures and algorithms solutions from various platforms.
+
+## Profiles
+
+- LeetCode profile - [click](https://leetcode.com/u/uwutkarsh_)
+- Codeforces profile - [click](https://codeforces.com/profile/uwutkarsh_)
+- CSES profile - [click](https://cses.fi/user/448626)
 
 ## Directories
 
