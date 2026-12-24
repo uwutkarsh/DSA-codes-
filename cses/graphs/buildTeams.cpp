@@ -1,18 +1,33 @@
 
 #include <bits/stdc++.h>
 using namespace std;
-bool hasCycle(vector<vector<int>> &adjList, vector<int> &vis, int src, int parent)
+bool bfs(vector<vector<int>> &adjList, vector<int> &vis, vector<int> &group, int src)
 {
+
+    queue<int> q;
+    q.push(src);
     vis[src] = 1;
-    for (auto &it : adjList[src])
+    group[src] = 0;
+    while (!q.empty())
     {
-        if (!vis[it] && hasCycle(adjList, vis, it, src) )
-            return true;
-        else if (vis[it] && it != parent)
-            return true;
+        int parent = q.front();
+        q.pop();
+        for (auto &it : adjList[parent])
+        {
+            if (vis[it] && group[parent] == group[it])
+                return false;
+            if (!vis[it])
+            {
+                group[it] = 1 - group[parent];
+                vis[it] = 1;
+                q.push(it);
+            }
+        }
     }
-    return false;
+
+    return true;
 }
+
 void func(int n, vector<vector<int>> &friendships)
 {
     vector<vector<int>> adjList(n);
@@ -25,31 +40,17 @@ void func(int n, vector<vector<int>> &friendships)
     vector<int> vis(n, 0);
     for (int i = 0; i < n; i++)
     {
-        if (!vis[i])
+        if (!vis[i] && !bfs(adjList, vis, group, i))
         {
-            bool cycle = hasCycle(adjList, vis, 0, -1);
-            if (cycle)
-            {
-                cout << "IMPOSSIBLE" << "\n";
-                return;
-            }
-        }
-    }
-
-    for (int i = 0; i < n; i++)
-    {
-        if (group[i] != -1)
-            group[i] = 1;
-        for (auto &it : adjList[i])
-        {
-            if (group[it] != -1)
-                group[it] = 2;
+            cout << "IMPOSSIBLE\n";
+            return;
         }
     }
 
     for (auto &it : group)
     {
-        cout << it << " ";
+
+        cout << it + 1 << " ";
     }
     cout << "\n";
 }

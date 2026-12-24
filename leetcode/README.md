@@ -4,6 +4,9 @@ This directory contains C++ solutions to LeetCode problems.
 
 ## Solutions
 
-- [Check If String Is Prefix of Array] - [click to see soln](https://leetcode.com/submissions/detail/2221039464/)
-- [Minimum Deletions for At Most K Distinct Characters] - [click to see soln](https://leetcode.com/submissions/detail/2222349395/)
-- [Sum of Subarray Ranges] - [click to see soln](https://leetcode.com/submissions/detail/2220316068/)
+| Problem | Solution |
+| --- | --- |
+| [Bulb Switcher](https://leetcode.com/problems/bulb-switcher/) | [C++](./bulb_switcher.cpp) |
+| [Check if String Is Prefix of Array](https://leetcode.com/problems/check-if-string-is-prefix-of-array/) | [C++](./check_if_string_is_prefix_of_arr.cpp) |
+| [Minimum Deletions for At Most K Distinct Characters](https://leetcode.com/problems/minimum-deletions-for-at-most-k-distinct-characters/) | [C++](./min_deletions_for_at_most_k_distinct_characters.cpp) |
+| [Sum of Subarray Ranges](https://leetcode.com/problems/sum-of-subarray-ranges/) | [C++](./sum_of_subarray_ranges.cpp) |
